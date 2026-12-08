@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { diner, fillLogin, installApiMocks, orderPizzas } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("checkout while signed out redirects to login and returns", async ({
 	page,

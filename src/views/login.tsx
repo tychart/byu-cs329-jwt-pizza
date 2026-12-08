@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CloseEyeIcon, KeyIcon, EmailIcon } from "../icons";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import Button from "../components/button";
+import { useBreadcrumb, useBreadcrumbPath } from "../hooks/appNavigation";
+import { CloseEyeIcon, EmailIcon, KeyIcon } from "../icons";
+import type { User } from "../service/pizzaService";
 import { pizzaService } from "../service/service";
-import { useBreadcrumb } from "../hooks/appNavigation";
 import View from "./view";
-import { User } from "../service/pizzaService";
 
 interface Props {
 	setUser: (user: User) => void;
@@ -16,7 +17,8 @@ export default function Login(props: Props) {
 	const [message, setMessage] = useState("");
 
 	const navigateToParent = useBreadcrumb();
-	const navigateToRegistration = useBreadcrumb("register");
+	const registrationPath = useBreadcrumbPath("register");
+	const location = useLocation();
 	const emailRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
@@ -99,12 +101,13 @@ export default function Login(props: Props) {
 						</div>
 						<div className="text-white italic">
 							Are you new?{" "}
-							<span
+							<Link
 								className="underline hover:text-orange-400"
-								onClick={navigateToRegistration}
+								to={registrationPath}
+								state={location.state}
 							>
 								Register
-							</span>{" "}
+							</Link>{" "}
 							instead.
 						</div>
 					</div>

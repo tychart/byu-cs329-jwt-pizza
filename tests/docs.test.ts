@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { installApiMocks } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("documents the pizza service API", async ({ page }) => {
 	await installApiMocks(page);

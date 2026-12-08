@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router";
-import View from "./view";
+import Button from "../components/button";
 import Carousel from "../components/carousel";
 import Quote from "../components/quote";
-import Button from "../components/button";
+import View from "./view";
 
 export default function Home() {
 	const navigate = useNavigate();
@@ -22,16 +22,37 @@ export default function Home() {
 
 				<Carousel
 					slides={[
-						<Quote
-							quote="Most amazing pizza experience of my life."
-							author="Megan Fox, Springville"
-						/>,
-						<Quote quote="Milan reborn!" author="张伟, Provo" />,
-						<Quote quote="All I can say is WOW!" author="José García, Orem" />,
-						<Quote
-							quote="Best pizza ever. I can eat this every day!"
-							author="Terrence Jones, Mapleton"
-						/>,
+						{
+							id: "megan",
+							content: (
+								<Quote
+									quote="Most amazing pizza experience of my life."
+									author="Megan Fox, Springville"
+								/>
+							),
+						},
+						{
+							id: "wei",
+							content: <Quote quote="Milan reborn!" author="张伟, Provo" />,
+						},
+						{
+							id: "jose",
+							content: (
+								<Quote
+									quote="All I can say is WOW!"
+									author="José García, Orem"
+								/>
+							),
+						},
+						{
+							id: "terrence",
+							content: (
+								<Quote
+									quote="Best pizza ever. I can eat this every day!"
+									author="Terrence Jones, Mapleton"
+								/>
+							),
+						},
 					]}
 				/>
 			</div>
@@ -52,6 +73,7 @@ export default function Home() {
 			</p>
 			<img
 				src="jwt-pizza-logo.png"
+				alt="JWT Pizza logo"
 				className="border-solid border-2 border-orange-700 w-64 m-4 float-right"
 			/>
 			<p className="text-neutral-100 text-start mx-4 pb-4">

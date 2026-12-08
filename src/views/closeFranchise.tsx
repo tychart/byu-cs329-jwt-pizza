@@ -1,8 +1,8 @@
 import { useLocation } from "react-router";
-import { pizzaService } from "../service/service";
-import View from "./view";
 import Button from "../components/button";
 import { useBreadcrumb } from "../hooks/appNavigation";
+import { pizzaService } from "../service/service";
+import View from "./view";
 
 export default function CloseFranchise() {
 	const state = useLocation().state;

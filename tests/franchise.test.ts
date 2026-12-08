@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { alphaFranchise, franchisee, installApiMocks } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("pitches the franchise business when the user has none", async ({
 	page,

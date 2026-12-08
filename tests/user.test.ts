@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./testSetup";
 import { installApiMocks } from "./mocks";
+import { expect, test } from "./testSetup";
 
 /** Random, collision-free email so the mocked user directory stays unique. */
 function randomEmail() {

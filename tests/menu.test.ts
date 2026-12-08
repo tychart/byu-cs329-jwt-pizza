@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { diner, installApiMocks } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("menu lists pizzas and enables checkout once a store and pizza are picked", async ({
 	page,
@@ -10,12 +10,8 @@ test("menu lists pizzas and enables checkout once a store and pizza are picked",
 	await expect(
 		page.getByRole("heading", { name: "Awesome is a click away" }),
 	).toBeVisible();
-	await expect(
-		page.getByRole("link", { name: "Image Description Veggie" }),
-	).toBeVisible();
-	await expect(
-		page.getByRole("link", { name: "Image Description Pepperoni" }),
-	).toBeVisible();
+	await expect(page.getByRole("button", { name: "Veggie" })).toBeVisible();
+	await expect(page.getByRole("button", { name: "Pepperoni" })).toBeVisible();
 
 	const checkout = page.getByRole("button", { name: "Checkout" });
 	await expect(checkout).toBeDisabled();
@@ -25,7 +21,7 @@ test("menu lists pizzas and enables checkout once a store and pizza are picked",
 	await page.getByRole("combobox").selectOption("4");
 	await expect(checkout).toBeDisabled();
 
-	await page.getByRole("link", { name: "Image Description Veggie" }).click();
+	await page.getByRole("button", { name: "Veggie" }).click();
 	await expect(page.getByText("Selected pizzas: 1")).toBeVisible();
 	await expect(checkout).toBeEnabled();
 });
@@ -35,7 +31,7 @@ test("checkout sends only menuIds, never client prices", async ({ page }) => {
 	await page.goto("/menu");
 
 	await page.getByRole("combobox").selectOption("5");
-	await page.getByRole("link", { name: "Image Description Veggie" }).click();
+	await page.getByRole("button", { name: "Veggie" }).click();
 	await page.getByRole("button", { name: "Checkout" }).click();
 	await page.getByRole("button", { name: "Pay now" }).click();
 	await expect(
@@ -54,8 +50,8 @@ test("checkout takes the selected pizzas to payment", async ({ page }) => {
 	await page.goto("/menu");
 
 	await page.getByRole("combobox").selectOption("5");
-	await page.getByRole("link", { name: "Image Description Veggie" }).click();
-	await page.getByRole("link", { name: "Image Description Pepperoni" }).click();
+	await page.getByRole("button", { name: "Veggie" }).click();
+	await page.getByRole("button", { name: "Pepperoni" }).click();
 	await expect(page.getByText("Selected pizzas: 2")).toBeVisible();
 
 	await page.getByRole("button", { name: "Checkout" }).click();

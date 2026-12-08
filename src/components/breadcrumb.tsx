@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { HouseIcon, GreaterThanIcon } from "../icons";
+import { GreaterThanIcon, HouseIcon } from "../icons";
 
 interface Props {
 	location: string;
@@ -8,7 +8,7 @@ interface Props {
 export default function Breadcrumb(props: Props) {
 	let currentPath = "";
 	const paths = props.location.split("/").map((path) => {
-		currentPath += "/" + path;
+		currentPath = `${currentPath}/${path}`;
 		return (
 			<li
 				key={path}

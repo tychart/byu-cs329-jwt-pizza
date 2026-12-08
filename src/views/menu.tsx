@@ -1,12 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { type FormEvent, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+import Button from "../components/button";
+import Card from "../components/card";
+import type { Franchise, Menu, Pizza, Store } from "../service/pizzaService";
 import { pizzaService } from "../service/service";
 import View from "./view";
-import Card from "../components/card";
-import Button from "../components/button";
-import { useNavigate, useLocation } from "react-router";
-import { Franchise, Menu, Pizza, Store } from "../service/pizzaService";
 
-export default function Menu() {
+export default function MenuPage() {
 	const [order, setOrder] = useState(
 		useLocation().state?.order || { items: [] },
 	);
@@ -25,11 +25,11 @@ export default function Menu() {
 			const newStoreMap: {
 				[key: string]: { store: Store; franchise: Franchise };
 			} = {};
-			franchiseList.franchises.forEach((franchise) =>
-				franchise.stores.forEach(
-					(store) => (newStoreMap[store.id] = { store, franchise }),
-				),
-			);
+			franchiseList.franchises.forEach((franchise) => {
+				franchise.stores.forEach((store) => {
+					newStoreMap[store.id] = { store, franchise };
+				});
+			});
 			setStoreMap(newStoreMap);
 		})();
 	}, []);
@@ -79,7 +79,7 @@ export default function Menu() {
 
 					<div className="text-yellow-200">
 						{order.items.length > 0
-							? "Selected pizzas: " + order.items.length
+							? `Selected pizzas: ${order.items.length}`
 							: "What are you waiting for? Pick a store and then add some pizzas!"}
 					</div>
 					<Button

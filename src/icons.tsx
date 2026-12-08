@@ -1,6 +1,8 @@
 function TrashIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -24,6 +26,8 @@ function TrashIcon() {
 function LocationIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -52,6 +56,8 @@ function LocationIcon() {
 function CautionIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -73,6 +79,8 @@ function CautionIcon() {
 function CloseEyeIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -120,6 +128,8 @@ function CloseEyeIcon() {
 function KeyIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -139,6 +149,8 @@ function KeyIcon() {
 function PersonIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -159,6 +171,8 @@ function PersonIcon() {
 function EmailIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -179,6 +193,8 @@ function EmailIcon() {
 function HouseIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -199,6 +215,8 @@ function HouseIcon() {
 function StoreIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4"
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -228,6 +246,8 @@ function HamburgerIcon(props: HamburgerIconProps) {
 
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className={finalClassName}
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -253,6 +273,8 @@ function CloseIcon(props: CloseIconProps) {
 	const finalClassName = `inline flex-shrink-0 size-4 ${props.className}`;
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className={finalClassName}
 			xmlns="http://www.w3.org/2000/svg"
 			width="24"
@@ -273,6 +295,8 @@ function CloseIcon(props: CloseIconProps) {
 function GreaterThanIcon() {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className="inline flex-shrink-0 size-4
       xmlns="
 			width="24" //www.w3.org/2000/svg'
@@ -290,16 +314,16 @@ function GreaterThanIcon() {
 }
 
 export {
-	TrashIcon,
-	LocationIcon,
-	KeyIcon,
 	CautionIcon,
 	CloseEyeIcon,
-	PersonIcon,
-	EmailIcon,
-	StoreIcon,
 	CloseIcon,
-	HouseIcon,
-	HamburgerIcon,
+	EmailIcon,
 	GreaterThanIcon,
+	HamburgerIcon,
+	HouseIcon,
+	KeyIcon,
+	LocationIcon,
+	PersonIcon,
+	StoreIcon,
+	TrashIcon,
 };

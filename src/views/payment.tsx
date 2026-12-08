@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router";
-import View from "./view";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import Button from "../components/button";
+import {
+	errorMessage,
+	type Order,
+	type OrderItem,
+} from "../service/pizzaService";
 import { pizzaService } from "../service/service";
-import { Order, OrderItem } from "../service/pizzaService";
+import View from "./view";
 
 export default function Payment() {
 	const [errMessage, setErrorMessage] = useState("");
@@ -11,15 +15,26 @@ export default function Payment() {
 	const order: Order = location.state?.order || { items: [] };
 	const navigate = useNavigate();
 
+	// Order lines carry no id of their own, so key each on its menuId plus the
+	// occurrence number: duplicate pizzas stay distinct and re-renders are stable.
+	const orderRows = useMemo(() => {
+		const seen = new Map<string, number>();
+		return order.items.map((item: OrderItem) => {
+			const occurrence = (seen.get(item.menuId) ?? 0) + 1;
+			seen.set(item.menuId, occurrence);
+			return { item, key: `${item.menuId}-${occurrence}` };
+		});
+	}, [order.items]);
+
 	useEffect(() => {
 		(async () => {
 			const user = await pizzaService.getUser();
 			if (!user) {
-				const loginPath = location.pathname + "/login";
+				const loginPath = `${location.pathname}/login`;
 				navigate(loginPath, { state: location.state });
 			}
 		})();
-	}, []);
+	}, [navigate, location.pathname, location.state]);
 
 	async function processPayment() {
 		try {
@@ -27,8 +42,8 @@ export default function Payment() {
 			navigate("/delivery", {
 				state: { order: confirmation.order, jwt: confirmation.jwt },
 			});
-		} catch (err: any) {
-			setErrorMessage(err.message);
+		} catch (err) {
+			setErrorMessage(errorMessage(err));
 		}
 	}
 
@@ -85,8 +100,8 @@ export default function Payment() {
 											</tr>
 										</thead>
 										<tbody className="divide-y divide-gray-200">
-											{order.items.map((item: OrderItem, index: number) => (
-												<tr key={index} className="hover:bg-gray-100">
+											{orderRows.map(({ item, key }) => (
+												<tr key={key} className="hover:bg-gray-100">
 													<td className="px-6 py-4 whitespace-nowrap text-start text-xs sm:text-sm font-medium text-gray-800">
 														{item.description}
 													</td>
@@ -104,7 +119,7 @@ export default function Payment() {
 												</td>
 												<td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
 													{order.items
-														.reduce((a: any, c: any) => a + c.price, 0)
+														.reduce((total, item) => total + item.price, 0)
 														.toLocaleString()}{" "}
 													₿
 												</td>

@@ -1,11 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useState } from "react";
+import Button from "../components/button";
 import { useBreadcrumb } from "../hooks/appNavigation";
 import { EmailIcon, StoreIcon } from "../icons";
+import type { Franchise } from "../service/pizzaService";
 import { pizzaService } from "../service/service";
 import View from "./view";
-
-import Button from "../components/button";
-import { Franchise } from "../service/pizzaService";
 
 export default function CreateFranchise() {
 	const navigateToParentPath = useBreadcrumb();

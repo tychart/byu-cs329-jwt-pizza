@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { diner, franchisee, installApiMocks, orders } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("shows the order history for a signed in diner", async ({ page }) => {
 	await installApiMocks(page, { user: diner, orders });

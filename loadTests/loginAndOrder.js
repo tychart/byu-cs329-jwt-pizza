@@ -28,7 +28,7 @@ export const options = {
 export function scenario_1() {
 	let response;
 
-	group("Login and order - https://pizza.tychart.com/", function () {
+	group("Login and order - https://pizza.tychart.com/", () => {
 		response = http.get("https://pizza.tychart.com/", {
 			headers: {
 				Host: "pizza.tychart.com",

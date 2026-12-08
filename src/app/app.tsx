@@ -1,33 +1,33 @@
 import { useEffect, useState } from "react";
-import { useLocation, Routes, Route } from "react-router";
-import Header from "./header";
-import Footer from "./footer";
-import Home from "../views/home";
+import { Route, Routes, useLocation } from "react-router";
+import Breadcrumb from "../components/breadcrumb";
+import { Role, type User } from "../service/pizzaService";
+import { pizzaService } from "../service/service";
 import About from "../views/about";
-import Register from "../views/register";
+import AdminDashboard from "../views/adminDashboard";
+import CloseFranchise from "../views/closeFranchise";
+import CloseStore from "../views/closeStore";
+import CreateFranchise from "../views/createFranchise";
+import CreateStore from "../views/createStore";
+import Delivery from "../views/delivery";
+import DinerDashboard from "../views/dinerDashboard";
+import Docs from "../views/docs";
+import FranchiseDashboard from "../views/franchiseDashboard";
+import History from "../views/history";
+import Home from "../views/home";
 import Login from "../views/login";
 import Logout from "../views/logout";
 import Menu from "../views/menu";
-import Delivery from "../views/delivery";
-import FranchiseDashboard from "../views/franchiseDashboard";
-import History from "../views/history";
-import AdminDashboard from "../views/adminDashboard";
-import DinerDashboard from "../views/dinerDashboard";
-import CreateStore from "../views/createStore";
-import CreateFranchise from "../views/createFranchise";
-import CloseFranchise from "../views/closeFranchise";
-import CloseStore from "../views/closeStore";
-import Payment from "../views/payment";
 import NotFound from "../views/notFound";
-import Docs from "../views/docs";
-import Breadcrumb from "../components/breadcrumb";
-import { pizzaService } from "../service/service";
-import { Role, User } from "../service/pizzaService";
+import Payment from "../views/payment";
+import Register from "../views/register";
+import Footer from "./footer";
+import Header from "./header";
 import "preline/preline";
 
 declare global {
 	interface Window {
-		HSStaticMethods: any;
+		HSStaticMethods: { autoInit: () => void };
 	}
 }
 
@@ -42,6 +42,9 @@ export default function App() {
 		})();
 	}, []);
 
+	// The pathname is a trigger (re-init preline, reset scroll on navigation),
+	// not a value the body reads, so the extra dependency is intentional.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: route-change trigger
 	useEffect(() => {
 		window.HSStaticMethods.autoInit();
 		window.scrollTo(0, 0);

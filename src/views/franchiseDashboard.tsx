@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
-import { NavLink } from "react-router";
-import View from "./view";
-import { TrashIcon, CautionIcon } from "../icons";
+import { NavLink, useNavigate } from "react-router";
 import Button from "../components/button";
+import { CautionIcon, TrashIcon } from "../icons";
+import type { Franchise, Store, User } from "../service/pizzaService";
 import { pizzaService } from "../service/service";
-import { Franchise, Store, User } from "../service/pizzaService";
+import View from "./view";
 
 interface Props {
 	user: User | null;
@@ -67,8 +66,8 @@ export default function FranchiseDashboard(props: Props) {
 										</tr>
 									</thead>
 									<tbody className="divide-y divide-gray-200">
-										{franchise.stores?.map((store, index) => (
-											<tr key={index} className="hover:bg-gray-100">
+										{franchise.stores?.map((store) => (
+											<tr key={store.id} className="hover:bg-gray-100">
 												<td className="px-6 py-4 text-sm text-center font-medium text-gray-800">
 													{store.name}
 												</td>
@@ -138,6 +137,7 @@ function whyFranchise() {
 					</p>
 					<img
 						src="jwt-pizza-logo.png"
+						alt="JWT Pizza logo"
 						className="border-solid border-2 border-orange-700 w-64 m-4 float-end"
 					/>
 					<p className="py-2 text-white">

@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
-import { test, expect } from "./testSetup";
 import { Role, type User } from "../src/service/pizzaService";
 import { admin, diner, installApiMocks } from "./mocks";
+import { expect, test } from "./testSetup";
 
 const franchisesRegion = (page: Page) =>
 	page.getByRole("region", { name: "Franchises" });

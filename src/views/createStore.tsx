@@ -1,12 +1,11 @@
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 import { useLocation } from "react-router";
+import Button from "../components/button";
 import { useBreadcrumb } from "../hooks/appNavigation";
 import { StoreIcon } from "../icons";
-import View from "./view";
-
-import Button from "../components/button";
+import type { Store } from "../service/pizzaService";
 import { pizzaService } from "../service/service";
-import { Store } from "../service/pizzaService";
+import View from "./view";
 
 export default function CreateStore() {
 	const state = useLocation().state;

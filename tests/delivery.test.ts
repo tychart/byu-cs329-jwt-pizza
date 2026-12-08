@@ -1,5 +1,5 @@
-import { test, expect } from "./testSetup";
 import { diner, installApiMocks, orderPizzas } from "./mocks";
+import { expect, test } from "./testSetup";
 
 test("delivery summarises the order and verifies a valid JWT", async ({
 	page,

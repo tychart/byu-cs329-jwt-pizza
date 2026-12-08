@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import View from "./view";
-import { pizzaService } from "../service/service";
 import { useParams } from "react-router";
-import { Endpoints } from "../service/pizzaService";
+import type { Endpoints } from "../service/pizzaService";
+import { pizzaService } from "../service/service";
+import View from "./view";
 
 const apis = [
 	{ name: "service", url: import.meta.env.VITE_PIZZA_SERVICE_URL },
@@ -14,16 +14,16 @@ const Docs = () => {
 	const [docs, setDocs] = useState<Endpoints>({ endpoints: [] });
 	useEffect(() => {
 		(async () => {
-			setDocs(await pizzaService.docs(docType!));
+			setDocs(await pizzaService.docs(docType ?? ""));
 		})();
-	}, []);
+	}, [docType]);
 
 	return (
 		<View title="JWT Pizza API">
 			<div className="p-4">
-				{docs.endpoints.map((doc, index) => (
+				{docs.endpoints.map((doc) => (
 					<div
-						key={index}
+						key={`${doc.method}-${doc.path}`}
 						className="bg-slate-100 text-slate-800 p-4 m-4 rounded-xl"
 					>
 						<h2 className="text-xl font-bold text-slate-600">
@@ -32,13 +32,13 @@ const Docs = () => {
 						<p>{doc.description}</p>
 
 						<div className="pt-3 overflow-hidden">
-							<label className="font-bold">Example request</label>
+							<span className="font-bold">Example request</span>
 							<div className="p-4 bg-neutral-600 text-neutral-50 font-mono text-xs mt-4 mx-4">
 								{doc.example}
 							</div>
 						</div>
 						<div className="pt-3 overflow-hidden">
-							<label className="font-bold">Response</label>
+							<span className="font-bold">Response</span>
 							<pre className="p-4 bg-neutral-600 text-neutral-50 font-mono text-xs mt-4 mx-4">
 								{JSON.stringify(doc.response, null, 2)}
 							</pre>
@@ -47,8 +47,8 @@ const Docs = () => {
 				))}
 			</div>
 			<div className="pe-4 pb-4 text-xs float-end text-neutral-500 text-end">
-				{apis.map((api, index) => (
-					<div key={index}>
+				{apis.map((api) => (
+					<div key={api.name}>
 						{api.name}:&nbsp;
 						<a
 							className="hover:underline hover:text-neutral-400"

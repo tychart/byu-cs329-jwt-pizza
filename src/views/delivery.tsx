@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { useNavigate, useLocation } from "react-router";
-import Button from "../components/button";
-import View from "./view";
-import { pizzaService } from "../service/service";
-import { CloseIcon } from "../icons";
 import { HSOverlay } from "preline";
-import { JWTPayload, Order } from "../service/pizzaService";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+import Button from "../components/button";
+import { CloseIcon } from "../icons";
+import {
+	errorMessage,
+	type JWTPayload,
+	type Order,
+} from "../service/pizzaService";
+import { pizzaService } from "../service/service";
+import View from "./view";
 
 export default function Delivery() {
 	const navigate = useNavigate();
@@ -21,10 +25,12 @@ export default function Delivery() {
 		try {
 			const r = await pizzaService.verifyOrder(jwt);
 			setJwtPayload(r);
-		} catch (e: any) {
+		} catch (e) {
 			setJwtPayload({
-				...e,
-				payload: { error: "invalid JWT. Looks like you have a bad pizza!" },
+				message: errorMessage(e),
+				payload: JSON.stringify({
+					error: "invalid JWT. Looks like you have a bad pizza!",
+				}),
 			});
 		}
 		HSOverlay.open(document.getElementById("hs-jwt-modal")!);
@@ -34,6 +40,8 @@ export default function Delivery() {
 		<View title="Here is your JWT Pizza!">
 			<div className="my-4 flex max-w-xl justify-center items-center flex-col  py-8 px-4 sm:px-6 lg:px-8">
 				<svg
+					aria-hidden="true"
+					focusable="false"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					fill="none"
@@ -72,7 +80,7 @@ export default function Delivery() {
 					<div className="font-semibold text-orange-400">total:</div>{" "}
 					<div className="col-span-4">
 						{order.items
-							?.reduce((a: number, c: any) => a + c.price, 0)
+							?.reduce((total: number, item) => total + item.price, 0)
 							.toLocaleString()}{" "}
 						₿
 					</div>

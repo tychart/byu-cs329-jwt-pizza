@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import View from "./view";
 import { useNavigate } from "react-router";
-import NotFound from "./notFound";
 import Button from "../components/button";
-import { pizzaService } from "../service/service";
-import { Role } from "../service/pizzaService";
+import { TrashIcon } from "../icons";
 import type {
 	Franchise,
 	FranchiseList,
@@ -12,7 +9,10 @@ import type {
 	User,
 	UserList,
 } from "../service/pizzaService";
-import { TrashIcon } from "../icons";
+import { Role } from "../service/pizzaService";
+import { pizzaService } from "../service/service";
+import NotFound from "./notFound";
+import View from "./view";
 
 interface Props {
 	user: User | null;
@@ -33,6 +33,9 @@ export default function AdminDashboard(props: Props) {
 	const [userPage, setUserPage] = useState(1);
 	const filterUserRef = useRef<HTMLInputElement>(null);
 
+	// props.user is a refetch trigger (the list is user-scoped) rather than a
+	// value the body reads, so the extra dependency is intentional.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: user-change trigger
 	useEffect(() => {
 		(async () => {
 			setFranchiseList(await pizzaService.getFranchises(franchisePage, 3, "*"));
@@ -121,10 +124,10 @@ export default function AdminDashboard(props: Props) {
 													))}
 												</tr>
 											</thead>
-											{franchiseList.franchises.map((franchise, findex) => {
+											{franchiseList.franchises.map((franchise) => {
 												return (
 													<tbody
-														key={findex}
+														key={franchise.id}
 														className="divide-y divide-gray-200"
 													>
 														<tr className="border-neutral-500 border-t-2">
@@ -151,9 +154,9 @@ export default function AdminDashboard(props: Props) {
 															</td>
 														</tr>
 
-														{franchise.stores.map((store, sindex) => {
+														{franchise.stores.map((store) => {
 															return (
-																<tr key={sindex} className="bg-neutral-100">
+																<tr key={store.id} className="bg-neutral-100">
 																	<td
 																		className="text-end px-2 whitespace-nowrap text-sm text-gray-800"
 																		colSpan={3}

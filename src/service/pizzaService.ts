@@ -98,6 +98,19 @@ type Endpoints = {
 	endpoints: Endpoint[];
 };
 
+/**
+ * `callEndpoint` rejects with a plain `{ code, message }` object rather than an
+ * Error, so normalise either shape into a message that is safe to display.
+ */
+function errorMessage(err: unknown): string {
+	if (err instanceof Error) return err.message;
+	if (typeof err === "object" && err !== null && "message" in err) {
+		const { message } = err as { message: unknown };
+		if (message !== undefined && message !== null) return String(message);
+	}
+	return String(err);
+}
+
 type JWTPayload = {
 	message: string;
 	payload: string;
@@ -129,9 +142,9 @@ interface PizzaService {
 }
 
 export {
-	Role,
 	type Endpoint,
 	type Endpoints,
+	errorMessage,
 	type Franchise,
 	type FranchiseList,
 	type JWTPayload,
@@ -142,6 +155,7 @@ export {
 	type OrderResponse,
 	type Pizza,
 	type PizzaService,
+	Role,
 	type Store,
 	type User,
 	type UserList,

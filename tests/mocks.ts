@@ -1,6 +1,4 @@
 import type { Page } from "@playwright/test";
-import { expect } from "./testSetup";
-import { Role } from "../src/service/pizzaService";
 import type {
 	Endpoints,
 	Franchise,
@@ -8,6 +6,8 @@ import type {
 	Pizza,
 	User,
 } from "../src/service/pizzaService";
+import { Role } from "../src/service/pizzaService";
+import { expect } from "./testSetup";
 
 /**
  * Shared test data and route mocks for the JWT Pizza frontend.
@@ -479,9 +479,7 @@ export async function orderPizzas(
 	await page.getByRole("button", { name: "Order now" }).click();
 	await page.getByRole("combobox").selectOption(storeId);
 	for (const title of titles) {
-		await page
-			.getByRole("link", { name: `Image Description ${title}` })
-			.click();
+		await page.getByRole("button", { name: title }).click();
 	}
 	await expect(page.locator("form")).toContainText(
 		`Selected pizzas: ${titles.length}`,
