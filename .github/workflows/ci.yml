@@ -33,6 +33,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # Same gate as the service pipeline: fail fast on lint/format drift before
+      # spending time on browser installs and the test run.
+      - name: Lint
+        run: bunx biome ci .
+
       - name: Install Playwright browser
         run: bunx playwright install --with-deps chromium
 
