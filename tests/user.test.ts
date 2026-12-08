@@ -10,7 +10,11 @@ function randomEmail() {
 /** Fill out and submit the registration form (must already be on a page with the link). */
 async function registerDiner(
 	page: Page,
-	{ name = "pizza diner", email, password = "diner" }: { name?: string; email: string; password?: string },
+	{
+		name = "pizza diner",
+		email,
+		password = "diner",
+	}: { name?: string; email: string; password?: string },
 ) {
 	await page.getByRole("link", { name: "Register" }).click();
 	await page.getByRole("textbox", { name: "Full name" }).fill(name);

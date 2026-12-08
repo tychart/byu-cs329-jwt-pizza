@@ -109,11 +109,7 @@ interface PizzaService {
 	logout(): void;
 	getUser(): Promise<User | null>;
 	updateUser(user: User): Promise<User>;
-	getUsers(
-		page: number,
-		limit: number,
-		nameFilter: string,
-	): Promise<UserList>;
+	getUsers(page: number, limit: number, nameFilter: string): Promise<UserList>;
 	deleteUser(user: User): Promise<void>;
 	getMenu(): Promise<Menu>;
 	getOrders(user: User): Promise<OrderHistory>;

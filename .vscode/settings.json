@@ -1,15 +1,15 @@
 {
-  "editor.formatOnSave": true,
-  "editor.defaultFormatter": "biomejs.biome",
-  "editor.tabSize": 2,
-  "editor.codeActionsOnSave": {
-    // Removes imports you are no longer using whenever you save a file.
-    "source.organizeImports": "explicit"
-  },
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "biomejs.biome",
+	"editor.tabSize": 2,
+	"editor.codeActionsOnSave": {
+		// Removes imports you are no longer using whenever you save a file.
+		"source.organizeImports": "explicit"
+	},
 
-  "coverage-gutters.showLineCoverage": true,
-  "coverage-gutters.showRulerCoverage": true,
-  // "coverage-gutters.showGutterCoverage": false,
-  "coverage-gutters.showGutterCoverage": true,
-  "coverage-gutters.watchOnActivate": true
+	"coverage-gutters.showLineCoverage": true,
+	"coverage-gutters.showRulerCoverage": true,
+	// "coverage-gutters.showGutterCoverage": false,
+	"coverage-gutters.showGutterCoverage": true,
+	"coverage-gutters.watchOnActivate": true
 }
