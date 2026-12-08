@@ -163,6 +163,12 @@ export interface ApiState {
   userQueries: string[];
   /** Ids passed to `DELETE /api/user/:id`. */
   deletedUsers: string[];
+  /** Bodies posted to `POST /api/order` (items must carry only a menuId). */
+  orderRequests: {
+    franchiseId: string;
+    storeId: string;
+    items: { menuId: string }[];
+  }[];
 }
 
 /** Register handlers for every frontend endpoint. Call before `page.goto`. */
@@ -180,6 +186,7 @@ export async function installApiMocks(
     users: [],
     userQueries: [],
     deletedUsers: [],
+    orderRequests: [],
   };
 
   // Clone the seed users so mutations (register, update, delete) never leak
@@ -197,6 +204,7 @@ export async function installApiMocks(
 
   const franchiseData = options.franchises ?? [alphaFranchise, betaFranchise];
   const orderHistory = options.orders ?? [];
+  const menuData = options.menu ?? menu;
 
   if (options.user) {
     await page.addInitScript(() => {
@@ -328,7 +336,7 @@ export async function installApiMocks(
 
   await page.route(/\/api\/order\/menu$/, async (route) => {
     expect(route.request().method()).toBe("GET");
-    await route.fulfill({ json: options.menu ?? menu });
+    await route.fulfill({ json: menuData });
   });
 
   await page.route(/\/api\/order\/verify$/, async (route) => {
@@ -366,8 +374,19 @@ export async function installApiMocks(
         return;
       }
       const orderReq = route.request().postDataJSON();
+      state.orderRequests.push(orderReq);
+      // The service prices orders from the menu, never from the request body,
+      // so hydrate each line here just like the real backend does.
+      const items = orderReq.items.map((item: { menuId: string }) => {
+        const pizza = menuData.find((p) => p.id === item.menuId);
+        return {
+          menuId: item.menuId,
+          description: pizza?.description ?? "",
+          price: pizza?.price ?? 0,
+        };
+      });
       await route.fulfill({
-        json: { order: { ...orderReq, id: "23" }, jwt: "eyJpYXQ" },
+        json: { order: { ...orderReq, id: "23", items }, jwt: "eyJpYXQ" },
       });
       return;
     }

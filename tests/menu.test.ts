@@ -24,6 +24,23 @@ test("menu lists pizzas and enables checkout once a store and pizza are picked",
   await expect(checkout).toBeEnabled();
 });
 
+test("checkout sends only menuIds, never client prices", async ({ page }) => {
+  const state = await installApiMocks(page, { user: diner });
+  await page.goto("/menu");
+
+  await page.getByRole("combobox").selectOption("5");
+  await page.getByRole("link", { name: "Image Description Veggie" }).click();
+  await page.getByRole("button", { name: "Checkout" }).click();
+  await page.getByRole("button", { name: "Pay now" }).click();
+  await expect(page.getByRole("heading", { name: "Here is your JWT Pizza!" })).toBeVisible();
+
+  // The cart keeps local prices for display, but the service owns pricing, so
+  // the order payload must carry nothing but menuIds.
+  expect(state.orderRequests).toEqual([
+    { franchiseId: "2", storeId: "5", items: [{ menuId: "1" }] },
+  ]);
+});
+
 test("checkout takes the selected pizzas to payment", async ({ page }) => {
   await installApiMocks(page, { user: diner });
   await page.goto("/menu");

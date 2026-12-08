@@ -127,7 +127,13 @@ class HttpPizzaService implements PizzaService {
 	}
 
 	async order(order: Order): Promise<OrderResponse> {
-		return this.callEndpoint("/api/order", "POST", order);
+		// Prices are server-side authority: the cart keeps local price and
+		// description for display, but the service only accepts menuIds.
+		return this.callEndpoint("/api/order", "POST", {
+			franchiseId: order.franchiseId,
+			storeId: order.storeId,
+			items: order.items.map((item) => ({ menuId: item.menuId })),
+		});
 	}
 
 	async verifyOrder(jwt: string): Promise<JWTPayload> {
